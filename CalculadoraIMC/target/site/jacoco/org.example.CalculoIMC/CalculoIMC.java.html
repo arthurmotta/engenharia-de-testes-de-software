@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CalculoIMC.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CalculadoraIMC</a> &gt; <a href="index.source.html" class="el_package">org.example.CalculoIMC</a> &gt; <span class="el_source">CalculoIMC.java</span></div><h1>CalculoIMC.java</h1><pre class="source lang-java linenums">package org.example.CalculoIMC;
+
+import java.util.Scanner;
+
+<span class="nc" id="L5">public class CalculoIMC {</span>
+    private static boolean validarEntrada(String s) {
+<span class="nc bnc" id="L7" title="All 4 branches missed.">        return s != null &amp;&amp; !s.isEmpty();</span>
+    }
+
+    private static String normalizar(String s) {
+<span class="nc" id="L11">        s = s.trim().toLowerCase();</span>
+<span class="nc" id="L12">        s = s.replace(&quot;,&quot;, &quot;.&quot;);</span>
+<span class="nc" id="L13">        s = s.replace(&quot; &quot;, &quot;&quot;).replace(&quot;\t&quot;, &quot;&quot;);</span>
+<span class="nc" id="L14">        s = s.replaceAll(&quot;(kgs|kg)$&quot;, &quot;&quot;);</span>
+<span class="nc" id="L15">        s = s.replaceAll(&quot;(m)$&quot;, &quot;&quot;);</span>
+
+<span class="nc" id="L17">        return s;</span>
+    }
+
+    private static double parsearParaDouble(String s) {
+<span class="nc bnc" id="L21" title="All 4 branches missed.">        if (s.indexOf('e') &gt;= 0 || s.indexOf('E') &gt;= 0) {</span>
+<span class="nc" id="L22">            throw new IllegalArgumentException(&quot;Formato inválido: não use notação científica.&quot;);</span>
+        }
+
+        try {
+<span class="nc" id="L26">            double v = Double.parseDouble(s);</span>
+<span class="nc bnc" id="L27" title="All 2 branches missed.">            if (!Double.isFinite(v)) {</span>
+<span class="nc" id="L28">                throw new IllegalArgumentException(&quot;Valor numérico inválido.&quot;);</span>
+            }
+<span class="nc" id="L30">            return v;</span>
+<span class="nc" id="L31">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L32">            throw new IllegalArgumentException(&quot;Formato numérico inválido. Use dígitos e decimal com vírgula ou ponto.&quot;);</span>
+        }
+    }
+
+    private static boolean validarLimites(double valor, double min, double max) {
+<span class="fc bfc" id="L37" title="All 4 branches covered.">        return !(valor &lt; min || valor &gt; max);</span>
+    }
+
+    private static double lerValor(Scanner sc, String prompt, double min, double max) {
+        while (true) {
+<span class="nc" id="L42">            System.out.printf(&quot;%n%s%n&quot;, prompt);</span>
+<span class="nc" id="L43">            String entrada = sc.nextLine();</span>
+
+<span class="nc bnc" id="L45" title="All 2 branches missed.">            if (!validarEntrada(entrada)) {</span>
+<span class="nc" id="L46">                System.out.println(&quot;A entrada não pode estar vazia.&quot;);</span>
+<span class="nc" id="L47">                continue;</span>
+            }
+
+<span class="nc" id="L50">            String normalizado = normalizar(entrada);</span>
+
+            double valor;
+            try {
+<span class="nc" id="L54">                valor = parsearParaDouble(normalizado);</span>
+<span class="nc" id="L55">            } catch (IllegalArgumentException ex) {</span>
+<span class="nc" id="L56">                System.out.println(ex.getMessage());</span>
+<span class="nc" id="L57">                continue;</span>
+<span class="nc" id="L58">            }</span>
+
+<span class="nc bnc" id="L60" title="All 2 branches missed.">            if (!validarLimites(valor, min, max)) {</span>
+<span class="nc" id="L61">                System.out.printf(&quot;Valor fora do intervalo permitido (%.2f a %.2f). Tente novamente.%n&quot;, min, max);</span>
+<span class="nc" id="L62">                continue;</span>
+            }
+
+<span class="nc" id="L65">            return valor;</span>
+        }
+    }
+
+    public static double calcularIMC(double peso, double altura) {
+<span class="nc" id="L70">        return peso / (altura * altura);</span>
+    }
+
+    public static String classificarIMC(double imc) {
+<span class="nc bnc" id="L74" title="All 2 branches missed.">        if (imc &lt; 16.0) {</span>
+<span class="nc" id="L75">            return &quot;Magreza grave&quot;;</span>
+<span class="nc bnc" id="L76" title="All 4 branches missed.">        } else if (imc &gt;= 16.0 &amp;&amp; imc &lt; 17.0) {</span>
+<span class="nc" id="L77">            return &quot;Magreza moderada&quot;;</span>
+<span class="nc bnc" id="L78" title="All 4 branches missed.">        } else if (imc &gt;= 17.0 &amp;&amp; imc &lt; 18.5) {</span>
+<span class="nc" id="L79">            return &quot;Magreza leve&quot;;</span>
+<span class="nc bnc" id="L80" title="All 4 branches missed.">        } else if (imc &gt;= 18.5 &amp;&amp; imc &lt; 25.0) {</span>
+<span class="nc" id="L81">            return &quot;Saudável&quot;;</span>
+<span class="nc bnc" id="L82" title="All 4 branches missed.">        } else if (imc &gt;= 25.0 &amp;&amp; imc &lt; 30.0) {</span>
+<span class="nc" id="L83">            return &quot;Sobrepeso&quot;;</span>
+<span class="nc bnc" id="L84" title="All 4 branches missed.">        } else if (imc &gt;= 30.0 &amp;&amp; imc &lt; 35.0) {</span>
+<span class="nc" id="L85">            return &quot;Obesidade Grau I&quot;;</span>
+<span class="nc bnc" id="L86" title="All 4 branches missed.">        } else if (imc &gt;= 35.0 &amp;&amp; imc &lt; 40.0) {</span>
+<span class="nc" id="L87">            return &quot;Obesidade Grau II&quot;;</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">        } else if (imc &gt;= 40.0) {</span>
+<span class="nc" id="L89">            return &quot;Obesidade Grau III&quot;;</span>
+        } else {
+<span class="nc" id="L91">            return &quot;Erro inesperado.&quot;;</span>
+        }
+    }
+
+
+    public static void programaIMC(String versao) {
+<span class="nc" id="L97">        Scanner sc = new Scanner(System.in);</span>
+        double imc;
+
+<span class="nc" id="L100">        System.out.println(&quot;===========================&quot;);</span>
+<span class="nc" id="L101">        System.out.printf(&quot;Cálculo do IMC - Versão %s%n&quot;, versao);</span>
+<span class="nc" id="L102">        System.out.println(&quot;===========================&quot;);</span>
+
+<span class="nc" id="L104">        double pesoParseado = lerValor(</span>
+                sc,
+                &quot;Insira o seu peso em quilogramas (ex.: 70.5 ou 70,5):&quot;,
+                1.0,
+                650.0);
+
+<span class="nc" id="L110">        double alturaParseada = lerValor(</span>
+                sc,
+                &quot;Insira a sua altura em metros (ex.: 1.75 ou 1,75):&quot;,
+                0.25,
+                2.5);
+
+<span class="nc" id="L116">        imc = calcularIMC(pesoParseado, alturaParseada);</span>
+
+<span class="nc" id="L118">        System.out.printf(&quot;%nSeu índice de massa corporal é: %.2f kg/m²%n&quot;, imc);</span>
+<span class="nc" id="L119">        System.out.printf(&quot;Classificação: %s.%n&quot;, classificarIMC(imc));</span>
+
+<span class="nc" id="L121">        sc.close();</span>
+<span class="nc" id="L122">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
